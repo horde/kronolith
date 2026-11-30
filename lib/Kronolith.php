@@ -3655,7 +3655,7 @@ class Kronolith
     {
         $diff = $a->start->compareDateTime($b->start);
         if ($diff == 0) {
-            return strcoll($a->title, $b->title);
+            return Horde\Util\Collation::compare($a->title, $b->title);
         } else {
             return $diff;
         }

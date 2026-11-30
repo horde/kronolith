@@ -2,6 +2,7 @@
 
 use Horde\Util\Util;
 use Horde\Kronolith\KronolithConfig;
+
 /**
  * Copyright 2013-2026 Horde LLC (http://www.horde.org/)
  *
