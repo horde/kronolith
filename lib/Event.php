@@ -30,6 +30,7 @@ use Horde\Util\Util;
  *
  * @author  Chuck Hagenbuch <chuck@horde.org>
  * @author  Jan Schneider <jan@horde.org>
+ * @author  Torben Dannhauer <torben@dannhauer.de>
  * @package Kronolith
  */
 abstract class Kronolith_Event
@@ -1431,12 +1432,22 @@ abstract class Kronolith_Event
                     $attach = [$attach];
                 }
                 foreach ($attach as $key => $attribute) {
-                    if (isset($attach_params[$key]['VALUE'])
-                        && Horde_String::lower($attach_params[$key]['VALUE']) == 'uri') {
+                    // RFC 5545: ATTACH defaults to a URI. URI values have no
+                    // ENCODING parameter, so a missing key must not be read.
+                    $params = (isset($attach_params[$key]) && is_array($attach_params[$key]))
+                        ? $attach_params[$key]
+                        : [];
+                    $value = isset($params['VALUE'])
+                        ? Horde_String::lower($params['VALUE'])
+                        : 'uri';
+                    $encoding = isset($params['ENCODING'])
+                        ? Horde_String::upper($params['ENCODING'])
+                        : '';
+                    if ($value == 'uri' && $encoding != 'BASE64') {
                         // @todo
-                    } elseif (Horde_String::upper($attach_params[$key]['ENCODING']) == 'BASE64') {
-                        $mime_type = !empty($attach_params[$key]['FMTTYPE'])
-                            ? $attach_params[$key]['FMTTYPE']
+                    } elseif ($encoding == 'BASE64' || $value == 'binary') {
+                        $mime_type = !empty($params['FMTTYPE'])
+                            ? $params['FMTTYPE']
                             : '';
                         // @todo We really should add stream support to VFS
                         // base64_decode will swallow almost anything without strict.
@@ -1450,8 +1461,8 @@ abstract class Kronolith_Event
                         $dir = Kronolith::VFS_PATH . '/' . $this->getVfsUid();
                         // Some clients use X-FILENAME to convey filename.
                         // Otherwise, we can only generate a standin filename from type
-                        if (!empty($attach_params[$key]['X-FILENAME'])) {
-                            $filename = $attach_params[$key]['X-FILENAME'];
+                        if (!empty($params['X-FILENAME'])) {
+                            $filename = $params['X-FILENAME'];
                         } else {
                             $filename = sprintf(_("File %d.%s"), $key, Horde_Mime_Magic::mimeToExt($mime_type));
                         }
