@@ -3230,16 +3230,16 @@ class Kronolith
         $view->next = $renderer->link(1);
         switch ($tabname) {
             case 'day':
-                $view->current = $renderer->getTime($prefs->getValue('date_format'));
+                $view->current = $renderer->format($prefs->getValue('date_format'), new IcuFormatter(), $GLOBALS['language']);
                 break;
             case 'workweek':
             case 'week':
                 $view->current
                     = $renderer->days[$renderer->startDay]
-                        ->getTime($prefs->getValue('date_format'))
+                        ->format($prefs->getValue('date_format'), new IcuFormatter(), $GLOBALS['language'])
                     . ' - '
                     . $renderer->days[$renderer->endDay]
-                        ->getTime($prefs->getValue('date_format'));
+                        ->format($prefs->getValue('date_format'), new IcuFormatter(), $GLOBALS['language']);
                 break;
             case 'month':
                 $view->current = $renderer->date->format('MMMM yyyy', new IcuFormatter(), $GLOBALS['language']);

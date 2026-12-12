@@ -10,6 +10,8 @@
  * @package Kronolith
  */
 
+use Horde\Date\Formatter\IcuFormatter;
+
 require_once __DIR__ . '/lib/Application.php';
 Horde_Registry::appInit('kronolith');
 
@@ -24,7 +26,7 @@ Kronolith::addCalendarLinks();
 
 $page_output->header([
     'body_class' => $prefs->getValue('show_panel') ? 'rightPanel' : null,
-    'title' => $view->getTime($prefs->getValue('date_format')),
+    'title' => $view->format($prefs->getValue('date_format'), new IcuFormatter(), $GLOBALS['language']),
 ]);
 require KRONOLITH_TEMPLATES . '/javascript_defs.php';
 $notification->notify(['listeners' => 'status']);
