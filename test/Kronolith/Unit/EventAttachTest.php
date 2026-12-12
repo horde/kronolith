@@ -70,6 +70,20 @@ class Kronolith_Unit_EventAttachTest extends TestCase
         $this->assertSame('Hello', $event->written[0]['data']);
     }
 
+    public function testBase64AttachmentWithoutValueParameterIsStored(): void
+    {
+        $event = $this->importAttachments([
+            [base64_encode('Hello'), [
+                'ENCODING' => 'base64',
+                'FMTTYPE' => 'text/plain',
+            ]],
+        ]);
+
+        $this->assertCount(1, $event->written);
+        $this->assertNotSame('', $event->written[0]['name']);
+        $this->assertSame('Hello', $event->written[0]['data']);
+    }
+
     /**
      * @param array<int, array{0: string, 1: array<string, string>}> $attachments
      */
