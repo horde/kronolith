@@ -1,6 +1,7 @@
 <?php
 
 use Horde\Date\Formatter\IcuFormatter;
+use Horde\Util\HordeString;
 use Horde\Util\Util;
 
 /**
@@ -1437,12 +1438,8 @@ abstract class Kronolith_Event
                     $params = (isset($attach_params[$key]) && is_array($attach_params[$key]))
                         ? $attach_params[$key]
                         : [];
-                    $value = isset($params['VALUE'])
-                        ? Horde_String::lower($params['VALUE'])
-                        : 'uri';
-                    $encoding = isset($params['ENCODING'])
-                        ? Horde_String::upper($params['ENCODING'])
-                        : '';
+                    $value = HordeString::lower($params['VALUE'] ?? 'uri');
+                    $encoding = HordeString::upper($params['ENCODING'] ?? '');
                     if ($value == 'uri' && $encoding != 'BASE64') {
                         // @todo
                     } elseif ($encoding == 'BASE64' || $value == 'binary') {
@@ -1461,11 +1458,10 @@ abstract class Kronolith_Event
                         $dir = Kronolith::VFS_PATH . '/' . $this->getVfsUid();
                         // Some clients use X-FILENAME to convey filename.
                         // Otherwise, we can only generate a standin filename from type
-                        if (!empty($params['X-FILENAME'])) {
-                            $filename = $params['X-FILENAME'];
-                        } else {
-                            $filename = sprintf(_("File %d.%s"), $key, Horde_Mime_Magic::mimeToExt($mime_type));
-                        }
+                        $filename = empty($params['X-FILENAME'])
+                            ? null
+                            : $params['X-FILENAME'];
+                        $filename ??= sprintf(_("File %d.%s"), $key, Horde_Mime_Magic::mimeToExt($mime_type));
                         try {
                             $vfs->writeData($dir, $filename, $file_data, true);
                         } catch (Horde_Vfs_Exception $e) {
