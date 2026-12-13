@@ -23,7 +23,7 @@ if (Kronolith::getDefaultCalendar(Horde_Perms::EDIT) &&
         . '</a>';
 }
 ?>
-   <?php echo $day->link()->link(array('class' => 'widget')) . $day->getTime('%A, %d.') ?></a>
+   <?php echo $day->link()->link(array('class' => 'widget')) . $day->getTime('EEEE, dd.') ?></a>
   </th>
 <?php endforeach; ?>
  </tr>

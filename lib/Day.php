@@ -1,5 +1,7 @@
 <?php
 
+use Horde\Date\Formatter\IcuFormatter;
+
 /**
  * The Kronolith_Day:: class provides an API for dealing with days.
  *
@@ -78,7 +80,7 @@ class Kronolith_Day extends Horde_Date
         $date = new Horde_Date(['month' => $this->month,
             'mday' => $this->mday + $offset,
             'year' => $this->year]);
-        return $date->format($format);
+        return $date->format($format, new IcuFormatter(), $GLOBALS['language'] ?? 'en_US');
     }
 
     public function getTomorrow()
