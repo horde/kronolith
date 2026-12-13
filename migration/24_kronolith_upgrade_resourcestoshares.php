@@ -65,7 +65,7 @@ class KronolithUpgradeResourcesToShares extends Horde_Db_Migration_Base
             $share->set('email', $row['resource_email']);
             $share->set('response_type', $row['resource_response_type']);
             $share->set('type', Kronolith::SHARE_TYPE_RESOURCE);
-            $share->set('isgroup', $row['resource_type'] == 'Group');
+            $share->set('isgroup', $row['resource_type'] == 'Group' ? 1 : 0);
             $share->set('members', $columns['resource_members']->binaryToString($row['resource_members']));
 
             /* Perms to match existing behavior */
