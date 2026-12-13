@@ -426,8 +426,11 @@ class Kronolith_View_Day extends Kronolith_Day
 
     public function link($offset = 0, $full = false)
     {
+        $date = new Horde_Date(['month' => $this->month,
+            'mday' => $this->mday + $offset,
+            'year' => $this->year]);
         return Horde::url('day.php', $full)
-            ->add('date', $this->getTime('Ymd', $offset));
+            ->add('date', $date->dateString());
     }
 
     public function getName()
