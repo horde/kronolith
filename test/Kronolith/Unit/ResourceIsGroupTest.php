@@ -13,6 +13,7 @@
  * @subpackage UnitTests
  */
 
+// TODO: This should not be necessary with better Autoloader setup.
 require_once dirname(__DIR__, 3) . '/migration/24_kronolith_upgrade_resourcestoshares.php';
 
 /**
