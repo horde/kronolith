@@ -325,6 +325,8 @@ a.iconEdit img,
 img.iconDelete,
 a.iconDelete img,
 img.iconAdd,
+a.iconAdd img,
+#eventform .toggle > img,
 img.iconNav {
     width: 16px;
     height: 16px;
@@ -414,6 +416,8 @@ img.iconNav {
 }
 
 a.newEvent img {
+    width: 10px;
+    height: 10px;
     vertical-align: top;
     padding: 3px 0 0 3px;
 }
