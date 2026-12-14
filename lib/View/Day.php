@@ -440,9 +440,9 @@ class Kronolith_View_Day extends Kronolith_Day
 
     public static function prefHourFormat($hour, $min)
     {
-        $hour = ($hour % 24) . ':' . sprintf('%02d', $min);
+        $hour %= 24;
         if ($GLOBALS['prefs']->getValue('twentyFour')) {
-            return $hour;
+            return sprintf('%d:%02d', $hour, $min);
         }
         return ($hour % 12 == 0 ? 12 : $hour % 12)
             . ($hour < 12 ? 'am' : 'pm');
