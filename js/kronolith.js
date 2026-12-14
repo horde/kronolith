@@ -5986,7 +5986,9 @@ KronolithCore = {
         }.bind(this);
         RedBox.onDisplay._kronolithWrap = true;
         this._ensureEventDialogInBody();
-        this._resetEventAutoCompleters(['kronolithEventUsers', 'kronolithEventAttendees']);
+        // Resource removal needs the previous event's free/busy rows.
+        this._resetEventAutoCompleters(['kronolithEventUsers', 'kronolithEventAttendees',
+                                       'kronolithEventResources']);
         this.attendees = [];
         this.resources = [];
         this.fbLoading = 0;
@@ -6006,7 +6008,7 @@ KronolithCore = {
         this.knl.kronolithEventEndTime.markSelected();
         $('kronolithEventForm').reset();
         this.resetMap();
-        this._resetEventAutoCompleters(['kronolithEventTags', 'kronolithEventResources']);
+        this._resetEventAutoCompleters(['kronolithEventTags']);
         if (Kronolith.conf.maps.driver) {
             $('kronolithEventMapLink').hide();
         }
