@@ -146,6 +146,7 @@ class Kronolith_Form_EditCalendar extends Horde_Form
                     ->callHook('davusername', 'horde', [$user, false]);
             } catch (Horde_Exception_HookNotSet $e) {
             }
+            $webdavUrl .= $user;
         } else {
             $webdavUrl .= '-system-';
         }
