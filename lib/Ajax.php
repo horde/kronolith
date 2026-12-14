@@ -1,5 +1,7 @@
 <?php
 
+use Horde\Kronolith\KronolithConfig;
+
 /**
  * Kronolith wrapper for the base AJAX framework handler.
  *
@@ -49,6 +51,7 @@ class Kronolith_Ajax
         $auth_name = $registry->getAuth();
         $has_tasks = Kronolith::hasApiPermission('tasks');
         $identity = $injector->getInstance('Horde_Core_Factory_Identity')->create();
+        $kronolithConfig = $injector->get(KronolithConfig::class);
 
         $app_urls = $js_vars = [];
         if (isset($conf['menu']['apps'])
@@ -101,7 +104,7 @@ class Kronolith_Ajax
             'app_urls' => $app_urls,
             'name' => $registry->get('name'),
             'has_tasks' => intval($has_tasks),
-            'has_resources' => intval(!empty($conf['resources']['enabled'])),
+            'has_resources' => intval(!empty($kronolithConfig->get('resources.enabled'))),
             'login_view' => $prefs->getValue('defaultview'),
             'default_calendar' => 'internal|' . Kronolith::getDefaultCalendar(Horde_Perms::EDIT),
             'max_events' => intval($prefs->getValue('max_events')),
