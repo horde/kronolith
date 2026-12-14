@@ -58,6 +58,7 @@ class Kronolith_Resource
         $share->set('calendar_type', Kronolith::SHARE_TYPE_RESOURCE);
 
         if (!empty($info['group'])) {
+            // TODO: We should allow boolean here and catch true/false conversion somewhere down the driver.
             $share->set('isgroup', 1);
             $share->set('members', serialize($info['members']));
             $resource = new Kronolith_Resource_Group(['share' => $share]);
