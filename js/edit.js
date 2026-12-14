@@ -354,7 +354,7 @@ var KronolithEdit =
         case 'recur_end_year':
         case 'recur_end_month':
         case 'recur_end_day':
-            document.getElementById('recur_end_type').value = 1;
+            document.getElementById('recur_end_type').checked = true;
             this.updateWday('recur_end');
             break;
 
@@ -471,7 +471,7 @@ var KronolithEdit =
     setInterval: function(elt, id)
     {
         if (!document.getElementById(id).value) {
-            document.getElementById(elt).value = 1;
+            document.getElementById(id).value = 1;
         }
 
         switch (id) {
