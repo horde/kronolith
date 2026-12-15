@@ -1,4 +1,16 @@
 ---
+5.0.6:
+  api: 5.0.6
+  state:
+    release: stable
+    api: stable
+  date: 2026-12-15
+  license:
+    identifier: GPL-2.0-only
+    uri: https://spdx.org/licenses/GPL-2.0-only.html
+  notes: |-
+    fix(kronolith): format basic view headings with the ICU formatter
+    fix(kronolith): store the isgroup share attribute as an integer
 5.0.5:
   api: 5.0.5
   state:
