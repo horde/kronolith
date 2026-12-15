@@ -73,14 +73,9 @@ $accountUrl .= $user;
 <div>
   <p>
     <label><?php echo _("Color") ?>:
-      <input type="text" name="color" id="kronolithCalendarinternalColor" size="7" />
-      <?php /**
- * ARCHITECTURE VIOLATION: Using deprecated Horde::img()
- * @deprecated Use Horde_Themes_Image::tag() instead
- * @see Horde_Deprecated::img()
- */
-echo Horde::url('#')->link(['title' => _("Color Picker"), 'class' => 'kronolithColorPicker']) . Horde::img('colorpicker.png', _("Color Picker")) . '</a>' ?>
+      <input type="text" name="color" id="kronolithCalendarinternalColor" class="kronolithCalendarColor" size="7" />
     </label>
+    <input type="color" id="kronolithCalendarinternalColorPicker" class="kronolithColorPicker" aria-label="<?php echo htmlspecialchars(_("Color Picker"), ENT_QUOTES, "UTF-8") ?>" />
 <?php if ($GLOBALS['registry']->isAdmin()): ?>
     &nbsp;
     <label><?php echo _("System Calendar") ?>:
@@ -213,14 +208,9 @@ include __DIR__ . '/permissions.inc'; ?>
 
 <div>
   <p><label><?php echo _("Color") ?>:<br />
-    <input type="text" name="color" id="kronolithCalendartasklistsColor" size="7" />
-    <?php /**
- * ARCHITECTURE VIOLATION: Using deprecated Horde::img()
- * @deprecated Use Horde_Themes_Image::tag() instead
- * @see Horde_Deprecated::img()
- */
-echo Horde::url('#')->link(['title' => _("Color Picker"), 'class' => 'kronolithColorPicker']) . Horde::img('colorpicker.png', _("Color Picker")) . '</a>' ?>
-  </label></p>
+    <input type="text" name="color" id="kronolithCalendartasklistsColor" class="kronolithCalendarColor" size="7" />
+  </label>
+  <input type="color" id="kronolithCalendartasklistsColorPicker" class="kronolithColorPicker" aria-label="<?php echo htmlspecialchars(_("Color Picker"), ENT_QUOTES, "UTF-8") ?>" /></p>
 </div>
 
 <div class="tabset">
@@ -337,14 +327,9 @@ include __DIR__ . '/permissions.inc'; ?>
 
 <div>
   <p><label><?php echo _("Color") ?>:<br />
-    <input type="text" name="color" id="kronolithCalendarremoteColor" size="7" />
-    <?php /**
- * ARCHITECTURE VIOLATION: Using deprecated Horde::img()
- * @deprecated Use Horde_Themes_Image::tag() instead
- * @see Horde_Deprecated::img()
- */
-echo Horde::url('#')->link(['title' => _("Color Picker"), 'class' => 'kronolithColorPicker']) . Horde::img('colorpicker.png', _("Color Picker")) . '</a>' ?>
-  </label></p>
+    <input type="text" name="color" id="kronolithCalendarremoteColor" class="kronolithCalendarColor" size="7" />
+  </label>
+  <input type="color" id="kronolithCalendarremoteColorPicker" class="kronolithColorPicker" aria-label="<?php echo htmlspecialchars(_("Color Picker"), ENT_QUOTES, "UTF-8") ?>" /></p>
 </div>
 
 <div class="kronolithFormActions">

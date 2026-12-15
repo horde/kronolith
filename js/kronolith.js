@@ -15,7 +15,7 @@
 KronolithCore = {
     // Vars used and defaulting to null/false:
     //   weekSizes, daySizes,
-    //   groupLoading, colorPicker, duration, timeMarker, monthDays,
+    //   groupLoading, duration, timeMarker, monthDays,
     //   allDays, eventsWeek, initialized, fbStart, fbEnd
 
     view: '',
@@ -3427,7 +3427,10 @@ KronolithCore = {
      */
     contrastColor: function(bg)
     {
-        var rgb = Color.hex2rgb(bg),
+        var hex = bg.replace(/^#/, ''),
+            rgb = [0, 2, 4].map(function(offset) {
+                return parseInt(hex.substring(offset, offset + 2), 16);
+            }),
             lum = function(c) {
                 c = c / 255;
                 return (c <= 0.03928) ? c / 12.92
@@ -3455,12 +3458,38 @@ KronolithCore = {
                 color += (Math.random() * 256 | 0).toColorPart();
             }
         }
-        $('kronolithCalendar' + type + 'Color')
-            .setValue(color)
+        var field = $('kronolithCalendar' + type + 'Color');
+        field.setValue(color)
             .setStyle({
                 backgroundColor: color,
                 color: this.contrastColor(color)
             });
+        this.syncCalendarColorPicker(field);
+    },
+
+    syncCalendarColorPicker: function(field)
+    {
+        var picker = field.form.querySelector('input.kronolithColorPicker[type="color"]'),
+            color = field.value.replace(/^#([0-9a-f])([0-9a-f])([0-9a-f])$/i, '#$1$1$2$2$3$3');
+        if (picker) {
+            picker.value = /^#[0-9a-f]{6}$/i.test(color) ? color : '#000000';
+        }
+    },
+
+    calendarColorChanged: function(event)
+    {
+        var field = event.target;
+        if (!(field instanceof HTMLInputElement) || !field.form) {
+            return;
+        }
+        if (field.type == 'color' && field.classList.contains('kronolithColorPicker')) {
+            var color = field.form.elements.namedItem('color');
+            if (!field.disabled && !color.disabled && !color.readOnly) {
+                this.setColor(field.form.elements.namedItem('type').value, field.value);
+            }
+        } else if (field.classList.contains('kronolithCalendarColor')) {
+            this.syncCalendarColorPicker(field);
+        }
     },
 
     /**
@@ -3912,9 +3941,6 @@ KronolithCore = {
         }
         $('kronolithCalendar' + type + i).hide();
         $('kronolithCalendar' + type + (++i)).show();
-        if (this.colorPicker) {
-            this.colorPicker.hide();
-        }
     },
 
     /**
@@ -3926,9 +3952,6 @@ KronolithCore = {
      */
     saveCalendar: function(form)
     {
-        if (this.colorPicker) {
-            this.colorPicker.hide();
-        }
 
         var data = form.serialize({ hash: true });
 
@@ -5061,9 +5084,6 @@ KronolithCore = {
                 return;
 
             case 'kronolithCalendarDialog':
-                if (this.colorPicker) {
-                    this.colorPicker.hide();
-                }
                 return;
 
             case 'kronolithEditRecurCurrent':
@@ -5196,16 +5216,6 @@ KronolithCore = {
                 e.stop();
                 return;
 
-            case 'kronolithColorPicker':
-                var input = elt.previous();
-                this.colorPicker = new ColorPicker({
-                    color: $F(input),
-                    offsetParent: elt,
-                    update: [[input, 'value'],
-                             [input, 'background']]
-                });
-                e.stop();
-                return;
             case 'kronolithEventFileDelete':
                 var f = elt.retrieve('file')
                 if (f) {
@@ -8153,6 +8163,7 @@ KronolithCore = {
 
 /* Initialize global event handlers. */
 document.observe('dom:loaded', KronolithCore.onDomLoad.bind(KronolithCore));
+document.addEventListener('change', KronolithCore.calendarColorChanged.bind(KronolithCore));
 document.addEventListener('Drag:move', KronolithCore.onDrag.bind(KronolithCore));
 document.addEventListener('Drag:drop', KronolithCore.onDrop.bind(KronolithCore));
 document.addEventListener('Drag:end', KronolithCore.onDragEnd.bind(KronolithCore));
