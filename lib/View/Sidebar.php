@@ -1,5 +1,7 @@
 <?php
 
+use Horde\Kronolith\KronolithConfig;
+
 /**
  * This is a view of Kronolith's sidebar.
  *
@@ -61,7 +63,8 @@ class Kronolith_View_Sidebar extends Horde_View_Sidebar
             && !$prefs->isLocked('default_share');
         $sidebar->admin = $registry->isAdmin();
         $sidebar->resourceAdmin = $registry->isAdmin() || $GLOBALS['injector']->getInstance('Horde_Core_Perms')->hasAppPermission('resource_management');
-        $sidebar->resources = $GLOBALS['conf']['resources']['enabled'];
+        $kronolithConfig = $GLOBALS['injector']->get(KronolithConfig::class);
+        $sidebar->resources = !empty($kronolithConfig->get('resources.enabled'));
         $sidebar->addRemote = !$prefs->isLocked('remote_cals');
         $remotes = unserialize($prefs->getValue('remote_cals'));
         $sidebar->showRemote = !($prefs->isLocked('remote_cals') && empty($remotes));
