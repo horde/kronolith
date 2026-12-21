@@ -131,7 +131,7 @@ class Kronolith_View_EditEvent
         $page_output->addScriptFile('edit.js');
         $page_output->addScriptFile('popup.js', 'horde');
 
-        echo '<div id="EditEvent"' . ($active ? '' : ' style="display:none"') . '>';
+        echo Kronolith::eventTabPanel('EditEvent', $active);
         require KRONOLITH_TEMPLATES . '/edit/edit.inc';
         echo '</div>';
 

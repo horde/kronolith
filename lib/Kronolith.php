@@ -3342,6 +3342,24 @@ class Kronolith
     }
 
     /**
+     * Returns the opening tag of the panel that belongs to an event tab.
+     *
+     * Inactive panels carry the hidden attribute, the one that ShowTab() in
+     * js/views.js switches. An inline display style would keep the panel
+     * invisible after its tab has been selected.
+     *
+     * @param string $tabname  The tab name, as passed to eventTabs().
+     * @param boolean $active  Whether this is the panel of the active tab.
+     *
+     * @return string  The opening tag of the panel.
+     */
+    public static function eventTabPanel($tabname, $active)
+    {
+        return '<div id="' . htmlspecialchars($tabname) . '"'
+            . ($active ? '' : ' hidden') . '>';
+    }
+
+    /**
      * Attempts to return a single, concrete Kronolith_Driver instance based
      * on a driver name.
      *
