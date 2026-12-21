@@ -91,7 +91,7 @@ class Kronolith_View_Event
         $tags = implode(', ', $this->_event->tags);
 
 
-        echo '<div id="Event"' . ($active ? '' : ' style="display:none"') . '>';
+        echo Kronolith::eventTabPanel('Event', $active);
         require KRONOLITH_TEMPLATES . '/view/view.inc';
         echo '</div>';
 

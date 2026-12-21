@@ -75,7 +75,7 @@ class Kronolith_View_DeleteEvent
 
         $url = Util::getFormData('url');
 
-        echo '<div id="DeleteEvent"' . ($active ? '' : ' style="display:none"') . '>';
+        echo Kronolith::eventTabPanel('DeleteEvent', $active);
         if (!$this->_event->recurs()) {
             require KRONOLITH_TEMPLATES . '/delete/one.inc';
         } else {
