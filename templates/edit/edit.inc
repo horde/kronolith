@@ -209,7 +209,7 @@ if ($event->alarm) {
  <td valign="top" colspan="2">
   <label for="nooverwrite"> <?php echo _("Use default notification method") ?></label><br/>
   <label for="yesoverwrite"> <?php echo _("Use custom notification method") ?></label>
-  <div id="notification_options" style="display:<?php echo !empty($event->methods) ? 'block' : 'none' ?>">
+  <div id="notification_options"<?php if (empty($event->methods)) echo ' hidden' ?>>
    <?php
    Horde_Core_Prefs_Ui_Widgets::alarmInit();
    $params = array('pref' => 'event_alarms', 'label' => '');
